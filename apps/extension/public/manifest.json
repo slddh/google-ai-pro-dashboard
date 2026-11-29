@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Google AI Pro Bridge (只读同步助手)",
+  "version": "0.1.0",
+  "description": "只读采集您已登录的 Google AI Pro 官方权益额度并安全推送至本地 Windows 桌面 Dashboard。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://one.google.com/*",
+    "https://notebook.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://colab.research.google.com/*",
+    "https://labs.google/*",
+    "https://flow.google.com/*",
+    "https://aistudio.google.com/*",
+    "http://127.0.0.1:43821/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/usage*",
+        "https://one.google.com/ai/credits*",
+        "https://one.google.com/storage*",
+        "https://one.google.com/benefits*",
+        "https://notebook.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://colab.research.google.com/*",
+        "https://labs.google/fx/tools/flow*",
+        "https://flow.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Google AI Pro 同步桥"
+  }
+}

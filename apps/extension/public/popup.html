@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google AI Pro 同步桥</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 350px;
+        background: #090d1c;
+        color: #e2e8f0;
+        font-family: "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+        font-size: 12px;
+        padding: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+      .sub {
+        margin: 3px 0 12px;
+        font-size: 11px;
+        color: #94a3b8;
+      }
+      .card {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        background: #020617;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #e2e8f0;
+        border-radius: 8px;
+        padding: 7px 9px;
+        font-family: monospace;
+        font-size: 11px;
+        outline: none;
+        margin-top: 6px;
+      }
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-primary {
+        width: 100%;
+        background: linear-gradient(135deg, #0ea5e9, #6366f1);
+        color: white;
+        padding: 9px 12px;
+      }
+      .btn-primary:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+      .targets {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      label.chk {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: #cbd5e1;
+        cursor: pointer;
+      }
+      .status-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        margin-right: 5px;
+      }
+      .ok { background: #34d399; }
+      .bad { background: #f43f5e; }
+      #log-list {
+        max-height: 150px;
+        overflow-y: auto;
+        margin-top: 8px;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .log-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 3px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+      }
+      .muted { color: #94a3b8; }
+      .warn { color: #fbbf24; }
+      .err { color: #fb7185; }
+      .good { color: #34d399; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div>
+        <h1>Google AI Pro 同步桥</h1>
+        <div class="sub">只读提取官方页额度 · 本地回环传输</div>
+      </div>
+      <span id="health-badge" class="muted">检测中...</span>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span>配对密钥（X-Bridge-Token）</span>
+        <button id="save-token-btn" class="btn-secondary">保存配置</button>
+      </div>
+      <input id="token-input" type="password" placeholder="从桌面应用「浏览器同步桥」页面复制粘贴" />
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span>一键同步目标</span>
+        <span class="muted">后台静默读取并关闭</span>
+      </div>
+      <div id="target-list" class="targets"></div>
+    </div>
+
+    <button id="sync-all-btn" class="btn-primary">一键同步已选权益</button>
+
+    <div class="card" style="margin-top: 10px; margin-bottom: 0;">
+      <div class="row">
+        <span>最近同步结果</span>
+        <button id="copy-diag-btn" class="btn-secondary">复制脱敏诊断</button>
+      </div>
+      <div id="log-list" class="muted">尚未执行一键同步。</div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

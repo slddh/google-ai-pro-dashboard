@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+
+      - name: Verify Chrome Extension (typecheck, test, build)
+        working-directory: apps/extension
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Verify Desktop Frontend (tsc & vite build)
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verify Rust Backend (cargo test)
+        working-directory: apps/desktop/src-tauri
+        run: cargo test

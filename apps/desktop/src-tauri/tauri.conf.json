@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Google AI Pro Dashboard",
+  "version": "0.1.0",
+  "identifier": "com.googleaipro.dashboard",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "widget",
+        "title": "Google AI Pro Widget",
+        "url": "index.html#/widget",
+        "width": 356,
+        "height": 540,
+        "minWidth": 300,
+        "minHeight": 320,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnBottom": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "resizable": true,
+        "focus": false,
+        "visible": true
+      },
+      {
+        "label": "minibar",
+        "title": "Google AI Pro MiniBar",
+        "url": "index.html#/minibar",
+        "width": 680,
+        "height": 48,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "shadow": false,
+        "resizable": false,
+        "focus": false,
+        "visible": false
+      },
+      {
+        "label": "dashboard",
+        "title": "Google AI Pro Dashboard",
+        "url": "index.html#/dashboard",
+        "width": 1160,
+        "height": 780,
+        "minWidth": 900,
+        "minHeight": 620,
+        "decorations": true,
+        "transparent": false,
+        "skipTaskbar": false,
+        "resizable": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "nsis",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}
